@@ -1,0 +1,336 @@
+body
+{ background-color:rgb(245, 227, 211);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* dark mode switch */
+
+.dark-switch {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 10000 !important;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(217, 188, 176);
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+}
+
+/* checked */
+input:checked + .slider {
+  background-color: #8f6b5c;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* rounded */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/*for the countdown clock */
+.timer-visual {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 24px;
+}
+
+.progressbar-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  opacity: 2;
+  stroke: #eee;
+}
+
+.progress-ring-circle {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.popup {
+  pointer-events: auto;
+}
+
+/*for funcation containers */
+
+.wrap {
+  display: flex;
+  justify-content: center; /* centers both together */
+  align-items: center;
+  gap: 80px;
+  margin-top: 100px; /* optional spacing from top */
+}
+
+/*for buttons */
+.btn {
+ height: 50px;
+ padding: 0 10px;
+ background-color: rgb(217, 188, 176);
+ color: white;
+ border: none;
+ border-radius: 10px;
+ cursor: pointer;
+ font-size: 14px;
+}
+
+.btn:hover {
+ opacity: 0.85;
+}
+
+.btn:active {
+ transform: scale(0.97);
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.funwrap
+{display: flex;
+ justify-content: center;}
+
+.funcontainer
+ {width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #cc9a37;
+  padding: 50px;
+  gap: 20px;
+  border-radius: 15px;
+  flex-direction: row;
+  flex-wrap: wrap;}
+
+/*for timer */
+
+.timecontainer
+{width: 200px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;}
+
+/*pop up */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+
+  pointer-events: none;
+}
+
+.popup {
+  position: relative;
+  background: rgb(245, 227, 211);
+  padding: 24px;
+  border-radius: 15px;
+  width: 260px;
+  text-align: center;
+
+  border: 3px solid #a36c1a;
+  border-radius: 20px;
+  background-color: rgb(245, 227, 211);
+}
+
+.popup-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+
+  width: 36px;
+  height: 36px;
+
+  border: 3px solid #a36c1a;
+  border-radius: 100%;
+
+  background-color: rgb(217, 188, 176);
+  color: white;
+
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 30px;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.popup-close:active {
+  transform: scale(0.95);
+}
+
+.popup input {
+  width: 100%;
+  height: 40px;
+  margin: 12px 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timer-popup {
+  width: 280px;
+}
+
+.popup-controls {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+  justify-content: center;
+}
+
+.popup .timer-visual {
+  margin: 16px auto;
+}
+
+.popup .progressbar-number {
+  padding-bottom: 35px;
+}
+
+.popup.hide-popup {
+ padding: 120px 60px;
+}
+
+/* css for the music */
+
+.music-plain {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.music-plain iframe {
+  border: 3px solid #a36c1a;
+  border-radius: 20px;
+  display: block;
+}
+
+#musicPopup {
+  display: none;
+  pointer-events: none;
+}
+
+#musicPopup .music-plain {
+  pointer-events: auto;
+}
+
+.links
+{display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ margin-top: 150px;}
+
+.social-icon {
+  font-size: 28px;
+  color: #a36c1a;
+  margin: 10px;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  color: #a36c1a;
+  transform: scale(1.1);
+}
+
+/* dark mode */
+
+/* system preference only */
+@media (prefers-color-scheme: dark) {
+  body:not(.light):not(.dark) {
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+  }
+}
+
+body.dark {
+  background-color: #2b2b2b;
+  color: #f5f5f5;
+}
+
+body.dark .funcontainer,
+body.dark .popup,
+body.dark .timecontainer {
+  background-color: #3a3a3a;
+}
+
+body.dark .btn {
+  background-color: #8f6b5c;
+}
+
+body.dark .popup,
+body.dark .popup-close {
+  border-color: #c28a5c;
+}
+
+body.dark .progress-ring-bg {
+  stroke: #555;
+}
+
+body.dark .progress-ring-circle {
+  stroke: #e0a96d;
+}
+
+body.dark h2,
+body.dark .progressbar-number {
+  color: #f5f5f5;
+}

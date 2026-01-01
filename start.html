@@ -1,0 +1,168 @@
+<html>
+<head>
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+<!---dark mode switch-->
+
+<label class="switch dark-switch">
+  <input type="checkbox" id="darkToggle">
+  <span class="slider round"></span>
+</label>
+
+	<div class="wrap">
+		<!-- controls the timer-->
+		<div class="timecontainer">
+<div class="timer-visual">
+<svg
+  class="progress-ring"
+  width="200"
+  height="200"
+  viewBox="0 0 150 150"
+>
+  <circle
+    cx="75"
+    cy="75"
+    r="70"
+    fill="none"
+    stroke="#eee"
+    stroke-width="10"
+  />
+  <circle
+    class="progress-ring-circle"
+    cx="75"
+    cy="75"
+    r="70"
+    fill="none"
+    stroke-width="10"
+  />
+</svg>
+
+<h2 class="progressbar-number">25:00</h2>
+</div>
+<div class="btnwrap">
+	<button id="startBtn" class="btn">Start</button>
+	<button id="pausebtn" class="btn">Pause</button>
+	<button id="resetBtn" class="btn">Reset</button>
+</div>
+</div>
+
+<!-- controls the options -->	
+
+<div class="funwrap">
+    	<div class="funcontainer">
+        	<button id="changet"class="btn">change time</button>
+        	<button id="addb" class="btn">add break</button>
+        	<button id="hidet" class="btn">hide timer</button>
+        	<button id="music" class="btn">music</button>
+</div>
+</div>
+</div>
+
+<!---break time pop up-->
+<div id="breakPopup" class="popup-overlay">
+  <div class="popup timer-popup">
+
+<button id="closePopup" class="popup-close">×</button>
+
+<h2> Break time! </h2>
+
+    <div class="timer-visual">
+<svg
+  class="progress-ring"
+  width="160"
+  height="160"
+  viewBox="0 0 150 150"
+>
+  <!-- Background circle -->
+  <circle
+    class="progress-ring-bg"
+    cx="75"
+    cy="75"
+    r="70"
+    fill="none"
+    stroke="#eee"
+    stroke-width="10"
+  />
+
+  <!-- break time tracker -->
+  <circle
+    id="breakCircle"
+    class="progress-ring-circle"
+    cx="75"
+    cy="75"
+    r="70"
+    fill="none"
+    stroke="#cc9a37"
+    stroke-width="10"
+  />
+</svg>
+
+      <h2 class="progressbar-number">05:00</h2>
+    </div>
+
+    <div class="popup-controls">
+      <button id="popupStart" class="btn">Start</button>
+      <button id="popupPause" class="btn">Pause</button>
+      <button id="popupReset" class="btn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!--- hide timer pop up -->
+
+<div id="hidePopup" class="popup-overlay">
+  <div class="popup hide-popup">
+
+    <button id="closeHide" class="popup-close">×</button>
+
+    <h2>Focus!</h2>
+
+  </div>
+</div>
+
+<!--- music pop up -->
+<div id="musicPopup" class="popup-overlay">
+  <div class="music-plain">
+
+    <iframe
+      src="https://open.spotify.com/embed/playlist/37i9dQZF1DXd5zUwdn6lPb?utm_source=generator"
+      width="300"
+      height="380"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <button id="closeMusic" class="popup-close">×</button>
+
+  </div>
+</div>
+
+<!---links-->
+
+<div class="links">
+    <h2>suggestion? contact me<h2>
+
+<a href="https://www.facebook.com/PriscillaCalkins17/" target="_blank" class="social-icon">
+<i class="fa-brands fa-facebook"></i></a>
+
+<a href="https://github.com/priscodes" target="_blank" class="social-icon">
+  <i class="fa-brands fa-github"></i>
+</a>
+
+<a href="mailto:hice2nd@gmail.com" class="social-icon">
+  <i class="fa-solid fa-envelope"></i>
+</a>
+</div>
+
+<!--- alarm sound-->
+<audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+
+<script src="java.js"></script>
+</body>
+</html> 
